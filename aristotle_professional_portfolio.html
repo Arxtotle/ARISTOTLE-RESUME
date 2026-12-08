@@ -1,0 +1,2283 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000814">
+    <title>Aristotle A. Cabantoc | Portfolio</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #000;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0,243,255,.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,243,255,.035) 1px, transparent 1px);
+            background-size: 45px 45px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        :root {
+            --cyan: #00f3ff;
+            --blue: #0044ff;
+            --light-blue: #8ab4f8;
+            --gold: wheat;
+            --muted: #d0d7de;
+        }
+
+        /* HEADER */
+
+        .top-header {
+            padding: 35px 50px 15px;
+        }
+
+        .name {
+            display: inline-block;
+            font-size: 40px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            color: transparent;
+            background: linear-gradient(
+                110deg,
+                white 35%,
+                var(--cyan) 48%,
+                white 50%,
+                var(--cyan) 52%,
+                white 65%
+            );
+            background-size: 250% 100%;
+            background-position: 100% 0;
+            -webkit-background-clip: text;
+            background-clip: text;
+            transition: background-position .7s, text-shadow .5s;
+        }
+
+        .name:hover {
+            background-position: 0 0;
+            text-shadow: 0 0 15px rgba(0,243,255,.5);
+        }
+
+        .resume-header {
+            border-left: 3px solid var(--cyan);
+            padding-left: 20px;
+            margin-bottom: 35px;
+        }
+
+        .resume-header h1 {
+            margin: 0 0 8px;
+            font-size: 32px;
+            letter-spacing: .5px;
+        }
+
+        .subtitle {
+            color: var(--cyan);
+            font-size: 17px;
+            margin: 0 0 12px;
+        }
+
+        .contact-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 13px;
+            color: #b0c4de;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: linear-gradient(to bottom, #000, #0011aa);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 15px 50px;
+            border-bottom: 1px solid rgba(0,243,255,.3);
+            backdrop-filter: blur(10px);
+        }
+
+        nav li {
+            list-style: none;
+            position: relative;
+            padding: 12px 16px;
+            cursor: pointer;
+            overflow: hidden;
+            font-size: 14px;
+            letter-spacing: 1px;
+            transition: color .3s;
+        }
+
+        nav li:hover,
+        nav li.active {
+            color: var(--gold);
+        }
+
+        nav li::before,
+        nav li::after {
+            content: "";
+            position: absolute;
+            height: 2px;
+            width: 0;
+            background: linear-gradient(90deg, transparent, var(--cyan), white);
+            box-shadow: 0 0 8px var(--cyan);
+            transition: width .4s;
+        }
+
+        nav li::before {
+            top: 0;
+            left: 0;
+        }
+
+        nav li::after {
+            bottom: 0;
+            right: 0;
+        }
+
+        nav li span::before,
+        nav li span::after {
+            content: "";
+            position: absolute;
+            width: 2px;
+            height: 0;
+            background: linear-gradient(180deg, transparent, var(--cyan), white);
+            box-shadow: 0 0 8px var(--cyan);
+            transition: height .4s .2s;
+        }
+
+        nav li span::before {
+            top: 0;
+            right: 0;
+        }
+
+        nav li span::after {
+            bottom: 0;
+            left: 0;
+        }
+
+        nav li:hover::before,
+        nav li:hover::after,
+        nav li.active::before,
+        nav li.active::after {
+            width: 100%;
+        }
+
+        nav li:hover span::before,
+        nav li:hover span::after,
+        nav li.active span::before,
+        nav li.active span::after {
+            height: 100%;
+        }
+
+        /* MAIN */
+
+        main {
+            max-width: 1250px;
+            margin: 45px auto;
+            padding: 0 40px 90px;
+            min-height: 70vh;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn .4s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* CARDS */
+
+        .resume-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .resume-card {
+            background: linear-gradient(
+                145deg,
+                rgba(0,20,60,.45),
+                rgba(5,5,15,.92)
+            );
+            border: 1px solid rgba(0,243,255,.25);
+            padding: 25px 28px;
+            border-radius: 6px;
+            transition: border-color .3s, box-shadow .3s, transform .3s;
+        }
+
+        .resume-card:hover {
+            border-color: var(--cyan);
+            box-shadow: 0px 2px 50px rgb(36, 33, 193);
+            transform: translateY(-3px);
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .resume-card h2 {
+            margin: 0 0 20px;
+            font-size: 17px;
+            letter-spacing: 2px;
+            color: var(--cyan);
+            border-bottom: 1px solid rgba(0,243,255,.2);
+            padding-bottom: 12px;
+        }
+
+        .entry {
+            margin-bottom: 22px;
+        }
+
+        .entry:last-child {
+            margin-bottom: 0;
+        }
+
+        .entry-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+
+        .entry-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .entry-date {
+            font-size: 12px;
+            color: var(--gold);
+        }
+
+        .entry-org {
+            font-size: 13px;
+            color: var(--light-blue);
+            margin-bottom: 8px;
+        }
+
+        .entry p,
+        .entry ul {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--muted);
+        }
+
+        .entry ul {
+            padding-left: 20px;
+        }
+
+        .entry ul li {
+            margin-bottom: 6px;
+        }
+
+        /* TAGS */
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .tag {
+            border: 1px solid rgba(0,243,255,.4);
+            background: rgba(0,243,255,.08);
+            color: #e0f7fa;
+            padding: 6px 12px;
+            font-size: 12px;
+            border-radius: 3px;
+        }
+
+        /* SKILLS FILTER */
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .filter-btn {
+            background: rgba(0,20,60,.5);
+            color: #cfe8ff;
+            border: 1px solid rgba(0,243,255,.35);
+            padding: 10px 16px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: .2s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--cyan);
+            color: black;
+            border-color: var(--cyan);
+            box-shadow: 0 0 12px rgba(0,243,255,.4);
+            font-weight: bold;
+        }
+
+        /* SKILL CARDS */
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 22px;
+        }
+
+        .skill-card {
+            background: linear-gradient(145deg, rgba(0,20,60,.45), rgba(5,5,15,.92));
+            border: 1px solid rgba(0,243,255,.25);
+            border-radius: 6px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform .3s, border-color .3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--cyan);
+        }
+
+        .skill-card.hidden {
+            display: none;
+        }
+
+        .skill-main {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .pic-block {
+            width: 70px;
+            height: 70px;
+            flex-shrink: 0;
+            border: 1px dashed rgba(0,243,255,.55);
+            background: rgba(0,20,60,.5);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 11px;
+            color: var(--light-blue);
+            overflow: hidden;
+        }
+
+        .pic-block img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .skill-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .card-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 7px;
+        }
+
+        .skill-info h2 {
+            margin: 0;
+            font-size: 18px;
+            color: var(--cyan);
+        }
+
+        .skill-tag {
+            font-size: 9px;
+            letter-spacing: 1px;
+            color: wheat;
+            background: rgba(245,222,179,.1);
+            border: 1px solid rgba(245,222,179,.3);
+            padding: 3px 7px;
+            border-radius: 3px;
+        }
+
+        .skill-info p {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--muted);
+        }
+
+        .mastery-wrap {
+            margin-top: auto;
+        }
+
+        .mastery-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--light-blue);
+            margin-bottom: 6px;
+        }
+
+        .mastery-bar {
+            height: 6px;
+            width: 100%;
+            background: rgba(255,255,255,.1);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .mastery-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0044ff, var(--cyan));
+            box-shadow: 0 0 10px var(--cyan);
+        }
+
+        /* CERTIFICATES */
+
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 22px;
+        }
+
+        .cert-card {
+            background: linear-gradient(145deg, rgba(0,20,60,.45), rgba(5,5,15,.92));
+            border: 1px solid rgba(0,243,255,.25);
+            border-radius: 6px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: .3s;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--cyan);
+            box-shadow: 0 0 15px rgba(0,243,255,.12);
+        }
+
+        .cert-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .cert-title {
+            margin: 0;
+            font-size: 16px;
+            color: var(--cyan);
+            line-height: 1.4;
+        }
+        .view-cert-btn {
+            display: inline-block;
+            padding: 8px 13px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid var(--cyan);
+            border-radius: 4px;
+            background: transparent;
+            color: var(--cyan);
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .view-cert-btn:hover {
+            background: var(--cyan);
+            color: #000;
+            box-shadow: 0 0 12px rgba(0,243,255,.35);
+        }
+
+
+        .cert-date {
+            font-size: 11px;
+            color: wheat;
+            white-space: nowrap;
+        }
+
+        .cert-issuer {
+            font-size: 12px;
+            color: var(--light-blue);
+        }
+
+        .cert-comment {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--muted);
+        }
+
+        .cert-meta {
+            font-size: 11px;
+            color: #9fb3c8;
+            word-break: break-word;
+        }
+
+        .cert-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .pdf-link,
+        .verify-link {
+            display: inline-block;
+            padding: 8px 13px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .pdf-link {
+            background: var(--cyan);
+            color: black;
+        }
+
+        .pdf-link:hover {
+            background: #7df9ff;
+            box-shadow: 0 0 10px var(--cyan);
+        }
+
+        .verify-link {
+            color: #cfe8ff;
+            border: 1px solid rgba(0,243,255,.4);
+        }
+
+        .verify-link:hover {
+            color: var(--cyan);
+            border-color: var(--cyan);
+        }
+
+        /* PHOTO SECTIONS */
+
+        .extra-section-box {
+            background: linear-gradient(145deg, rgba(0,20,60,.35), rgba(5,5,15,.9));
+            border: 1px solid rgba(0,243,255,.25);
+            border-radius: 6px;
+            padding: 24px;
+            margin-top: 30px;
+            
+        }
+
+        .extra-section-box h2 {
+            margin: 0 0 18px;
+            font-size: 17px;
+            letter-spacing: 1.5px;
+            color: var(--cyan);
+        }
+
+        .extra-media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 50px;
+        }
+
+        .extra-media-card {
+            background: rgba(0,15,45,.55);
+            border: 1px solid rgba(0,243,255,.25);
+            border-radius: 6px;
+            padding: 13px;
+        }
+
+        .extra-photo-frame {
+            width: 100%;
+            height: 140px;
+            border: 1px dashed rgba(0,243,255,.5);
+            border-radius: 4px;
+            background: rgba(0,20,60,.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light-blue);
+            font-size: 12px;
+            overflow: hidden;
+        }
+
+        .extra-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .extra-caption {
+            font-size: 12px;
+            line-height: 1.5;
+            color: var(--muted);
+        }
+
+        /* PROJECT CARDS */
+
+        .project-card {
+            overflow: hidden;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 190px;
+            background: rgba(0,20,60,.5);
+            border: 1px dashed rgba(0,243,255,.4);
+            border-radius: 5px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light-blue);
+            overflow: hidden;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* CONTACT */
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .contact-item {
+            background: linear-gradient(145deg, rgba(0,20,60,.5), rgba(5,5,15,.9));
+            border: 1px solid rgba(0,243,255,.25);
+            border-radius: 6px;
+            padding: 25px;
+            transition: .3s;
+        }
+
+        .contact-item:hover {
+            border-color: var(--cyan);
+            box-shadow: 0 0 15px rgba(0,243,255,.15);
+            transform: translateY(-4px);
+        }
+
+        .contact-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .contact-item h3 {
+            color: var(--cyan);
+            font-size: 16px;
+        }
+
+        .contact-item p {
+            color: var(--muted);
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-item a {
+            color: var(--light-blue);
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            color: var(--cyan);
+        }
+
+        /* FOOTER */
+
+        footer {
+            border-top: 1px solid rgba(0,243,255,.2);
+            text-align: center;
+            padding: 25px;
+            color: #8295aa;
+            font-size: 12px;
+        }
+
+        footer span {
+            color: var(--cyan);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 768px) {
+            .top-header {
+                padding: 25px 20px 10px;
+            }
+
+            .name {
+                font-size: 27px;
+            }
+
+            .contact-bar {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            nav {
+                position: relative;
+                padding: 12px 15px;
+                gap: 5px;
+            }
+
+            nav li {
+                padding: 10px;
+                font-size: 11px;
+            }
+
+            main {
+                padding: 0 18px 60px;
+                margin-top: 30px;
+            }
+
+            .resume-grid,
+            .skills-grid,
+            .certs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .resume-card h2 {
+                font-size: 15px;
+            }
+
+            .resume-header h1 {
+                font-size: 25px;
+            }
+
+            .entry-top {
+                flex-direction: column;
+                gap: 4px;
+            }
+        }
+
+        /* ===== PROFESSIONAL PORTFOLIO REFINEMENT ===== */
+        :root {
+            --cyan: #63e6f2;
+            --blue: #4387ff;
+            --light-blue: #a8bad0;
+            --gold: #d8e5ef;
+            --muted: #aab8c8;
+            --bg: #080d16;
+            --surface: #101a29;
+            --surface-2: #0c1421;
+            --line: rgba(148, 178, 208, .16);
+            --accent-glow: rgba(74, 190, 220, .13);
+        }
+
+        html { scroll-behavior: smooth; }
+        body {
+            background:
+                radial-gradient(ellipse at 12% 0%, rgba(26, 89, 130, .19), transparent 34rem),
+                radial-gradient(ellipse at 90% 25%, rgba(30, 70, 130, .13), transparent 34rem),
+                var(--bg);
+            color: #edf4fb;
+            line-height: 1.65;
+        }
+        body::before {
+            background-image:
+                linear-gradient(rgba(135, 180, 210, .025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(135, 180, 210, .025) 1px, transparent 1px);
+            background-size: 52px 52px;
+        }
+        a { color: inherit; }
+        button { font: inherit; }
+
+        .site-header {
+            width: min(1240px, calc(100% - 64px));
+            min-height: 440px;
+            margin: 0 auto;
+            padding: 68px 0 58px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.45fr) minmax(250px, .75fr);
+            align-items: center;
+            gap: 60px;
+        }
+        .hero-copy { max-width: 760px; }
+        .brand {
+            display: inline-block;
+            margin-bottom: 42px;
+            color: #f4f8fc;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: .08em;
+        }
+        .brand span { color: var(--cyan); }
+        .eyebrow {
+            margin: 0 0 14px;
+            color: var(--cyan);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .2em;
+        }
+        .hero-name {
+            margin: 0;
+            max-width: 760px;
+            color: #f5f8fc;
+            font-size: clamp(38px, 5.4vw, 68px);
+            line-height: 1.08;
+            letter-spacing: -.045em;
+        }
+        .hero-role {
+            margin: 17px 0 12px;
+            color: #c3d3e3;
+            font-size: clamp(17px, 2vw, 22px);
+            font-weight: 500;
+        }
+        .hero-summary {
+            max-width: 650px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.85;
+        }
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px 18px;
+            margin-top: 24px;
+            color: #91a6bb;
+            font-size: 12px;
+        }
+        .hero-meta span::before {
+            content: "•";
+            margin-right: 8px;
+            color: var(--cyan);
+        }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+        .primary-action, .secondary-action {
+            min-height: 44px;
+            padding: 0 19px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 700;
+            transition: transform .2s, background .2s, border-color .2s;
+        }
+        .primary-action {
+            border: 1px solid var(--cyan);
+            background: var(--cyan);
+            color: #06121b;
+        }
+        .primary-action span { margin-left: 8px; }
+        .secondary-action {
+            border: 1px solid rgba(174, 199, 222, .3);
+            background: rgba(255,255,255,.025);
+            color: #e7f0f8;
+        }
+        .primary-action:hover, .secondary-action:hover { transform: translateY(-2px); }
+        .secondary-action:hover { border-color: var(--cyan); }
+        .hero-visual { justify-self: center; text-align: center; }
+        .portrait-frame {
+            width: clamp(220px, 25vw, 300px);
+            aspect-ratio: 4 / 5;
+            padding: 9px;
+            border: 1px solid rgba(99, 230, 242, .38);
+            border-radius: 18px;
+            background: linear-gradient(145deg, rgba(99,230,242,.16), rgba(67,135,255,.04));
+            box-shadow: 0 25px 80px rgba(0,0,0,.35);
+            transform: rotate(0deg);
+            transition-duration: 2s;
+        }
+        .portrait-frame:hover{
+             transform: rotate(3deg);
+             transition-duration: 2s;
+        }
+        .portrait-frame img {
+            width: 100%; height: 100%; object-fit: cover;
+            display: block; border-radius: 11px;
+        }
+        .portrait-caption {
+            margin-top: 18px;
+            color: #9db0c4;
+            font-size: 11px;
+            letter-spacing: .04em;
+        }
+        .status-dot {
+            display: inline-block;
+            width: 7px; height: 7px;
+            margin-right: 7px;
+            border-radius: 50%;
+            background: #67d9a4;
+            box-shadow: 0 0 10px rgba(103,217,164,.55);
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: center;
+            gap: 5px;
+            padding: 10px 22px;
+            overflow-x: auto;
+            background: rgba(8, 13, 22, .88);
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(18px);
+            scrollbar-width: none;
+        }
+        nav::-webkit-scrollbar { display: none; }
+        nav li {
+            flex: 0 0 auto;
+            padding: 10px 15px;
+            border-radius: 5px;
+            color: #9fb0c2;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .1em;
+            transition: color .2s, background .2s;
+        }
+        nav li::before, nav li::after, nav li span::before, nav li span::after { display: none; }
+        nav li:hover, nav li.active {
+            color: var(--cyan);
+            background: rgba(99,230,242,.08);
+        }
+
+        main { width: min(1180px, calc(100% - 64px)); padding: 0 0 90px; margin: 58px auto; }
+        .section { animation: fadeIn .35s ease both; }
+        .resume-header {
+            border-left: 2px solid var(--cyan);
+            padding: 4px 0 4px 20px;
+            margin-bottom: 30px;
+        }
+        .resume-header h1 {
+            margin: 0 0 6px;
+            font-size: clamp(23px, 3vw, 32px);
+            letter-spacing: -.025em;
+        }
+        .subtitle { color: var(--cyan); font-size: 13px; letter-spacing: .025em; }
+        .resume-grid { gap: 20px; }
+        .resume-card, .skill-card, .cert-card, .contact-item, .extra-section-box {
+            background: linear-gradient(145deg, rgba(17, 29, 45, .94), rgba(11, 19, 31, .96));
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            box-shadow: 0 12px 35px rgba(0,0,0,.12);
+        }
+        .resume-card { padding: 25px 27px; }
+        .resume-card:hover, .skill-card:hover, .cert-card:hover, .contact-item:hover {
+            border-color: rgba(99,230,242,.48);
+            box-shadow: 0 15px 40px rgba(0,0,0,.22);
+            transform: translateY(-3px);
+        }
+        .resume-card h2, .extra-section-box h2 {
+            color: #8feaf1;
+            font-size: 13px;
+            letter-spacing: .13em;
+            border-bottom-color: var(--line);
+        }
+        .entry-title { font-size: 15px; }
+        .entry-date { color: #9eb5ca; }
+        .entry-org { color: #8ca9c5; }
+        .entry p, .entry ul { color: #b5c2d0; }
+        .tag {
+            padding: 6px 10px;
+            border-color: rgba(99,230,242,.2);
+            background: rgba(99,230,242,.065);
+            color: #c6eaf0;
+            border-radius: 5px;
+        }
+        .filter-btn {
+            border-color: var(--line);
+            background: #101b2a;
+            color: #b8c8d8;
+            border-radius: 6px;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: rgba(99,230,242,.14);
+            color: var(--cyan);
+            border-color: rgba(99,230,242,.55);
+            box-shadow: none;
+        }
+        .skill-card { padding: 20px; }
+        .pic-block, .extra-photo-frame, .project-image {
+            border: 1px solid var(--line);
+            background: #0b1420;
+            border-radius: 8px;
+        }
+        .skill-info h2, .cert-title { color: #8feaf1; }
+        .skill-tag {
+            color: #c2d2e0;
+            background: rgba(255,255,255,.045);
+            border-color: var(--line);
+            border-radius: 4px;
+        }
+        .mastery-fill {
+            background: linear-gradient(90deg, #4387ff, #63e6f2);
+            box-shadow: none;
+            border-radius: inherit;
+        }
+        .cert-card { padding: 22px; }
+        .cert-date { color: #a8bdcf; }
+        .cert-issuer { color: #8ca9c5; }
+        .cert-comment, .cert-meta { color: #aab8c8; }
+        .pdf-link, .verify-link { border-radius: 5px; }
+        .pdf-link { background: var(--cyan); }
+        .verify-link { border-color: var(--line); }
+        .extra-section-box { padding: 24px; margin-top: 28px; }
+        .extra-media-card {
+            background: rgba(255,255,255,.025);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        /* EXPLORE PROJECTS BUTTON */
+.explore-btn {
+    margin-top: 22px;
+    padding: 12px 24px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #000;
+    background: var(--cyan);
+    border: 1px solid var(--cyan);
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.explore-btn:hover {
+    background: #7df9ff;
+    box-shadow: 0 0 24px rgba(0, 243, 255, 0.75);
+    transform: translateY(-2px);
+}
+
+.explore-btn:active {
+    transform: translateY(0);
+}
+
+/* Add inside your existing @media (max-width: 768px) block */
+@media (max-width: 768px) {
+    .hero-banner {
+        flex-direction: column;
+        padding: 30px 20px !important;
+        text-align: left;
+    }
+
+    .explore-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+        .project-image { border-style: solid; }
+        .contact-item { padding: 24px; }
+        .contact-item h3 { color: #8feaf1; }
+        footer { border-top-color: var(--line); background: rgba(5,9,15,.35); }
+        footer span { color: var(--cyan); }
+
+        :focus-visible {
+            outline: 2px solid var(--cyan);
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 800px) {
+            .site-header {
+                width: min(100% - 38px, 650px);
+                grid-template-columns: 1fr;
+                gap: 36px;
+                padding: 35px 0 42px;
+            }
+            .brand { margin-bottom: 30px; }
+            .hero-visual { grid-row: 1; }
+            .portrait-frame { width: 190px; }
+            .hero-copy { text-align: center; }
+            .hero-meta, .hero-actions { justify-content: center; }
+            main { width: min(100% - 36px, 650px); margin-top: 38px; }
+            nav { justify-content: flex-start; padding-inline: 12px; }
+        }
+        @media (max-width: 520px) {
+            .hero-name { font-size: 37px; }
+            .hero-summary { font-size: 14px; }
+            .hero-meta { flex-direction: column; gap: 5px; }
+            .resume-grid, .skills-grid, .certs-grid { grid-template-columns: 1fr; }
+            .resume-card { padding: 21px; }
+            .skill-main { align-items: flex-start; }
+            .pic-block { width: 60px; height: 60px; }
+            .entry-top { flex-direction: column; gap: 3px; }
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+    <div style="height: 1000px;">
+
+
+<header class="site-header">
+    <div class="hero-copy">
+        <a class="brand" href="#home" onclick="showSection('home')">AAC<span>.</span></a>
+        <p class="eyebrow">COMPUTER ENGINEERING • EMBEDDED SYSTEMS • SOFTWARE</p>
+        <h1 class="hero-name">Aristotle A. Cabantoc</h1>
+        <p class="hero-role">Computer Engineering Student &amp; Technology Developer</p>
+        <p class="hero-summary">
+            I build practical solutions by combining embedded systems, software development,
+            electronics, and hands-on engineering.
+        </p>
+        <div class="hero-meta">
+            <span>Albuera, Leyte, Philippines</span>
+            <span>Southern Leyte State University — Sogod Campus</span>
+            <span>BS Computer Engineering · BSCpE 4-A</span>
+        </div>
+        <div class="hero-actions">
+            <button class="primary-action" onclick="showSection('projects')">Explore Projects <span>↗</span></button>
+            <button class="secondary-action" onclick="showSection('contact')">Get in Touch</button>
+        </div>
+    </div>
+    <div class="hero-visual">
+        <div class="portrait-frame">
+            <img src="for id.jpg" alt="Portrait of Aristotle A. Cabantoc">
+        </div>
+        <div class="portrait-caption"><span class="status-dot"></span> Open to opportunities</div>
+    </div>
+</header>
+</div>
+<!-- NAVIGATION -->
+<nav>
+    <li id="nav-home" class="active" onclick="showSection('home', this)"><span>HOME</span></li>
+    <li id="nav-skills" onclick="showSection('skills', this)"><span>SKILLS</span></li>
+    <li id="nav-achievements" onclick="showSection('achievements', this)"><span>ACHIEVEMENTS</span></li>
+    <li id="nav-experience" onclick="showSection('experience', this)"><span>EXPERIENCE</span></li>
+    <li id="nav-projects" onclick="showSection('projects', this)"><span>PROJECTS</span></li>
+    <li id="nav-contact" onclick="showSection('contact', this)"><span>CONTACT</span></li>
+    <li id="nav-about" onclick="showSection('about', this)"><span>ABOUT</span></li>
+</nav>
+
+<main>
+
+<!-- ================================= -->
+<!-- HOME -->
+<!-- ================================= -->
+
+<section id="home" class="section active">
+
+    <div class="resume-grid">
+
+        <div class="resume-card full-width">
+            <h2>OBJECTIVE</h2>
+            <div class="entry">
+                <p>
+                    Fourth-year Computer Engineering student experienced in
+                    embedded systems, C/C++, full-stack web development, and
+                    cybersecurity fundamentals, seeking a technical role to
+                    design, build, and troubleshoot dependable hardware-software
+                    solutions from concept to execution.
+                </p>
+            </div>
+        </div>
+
+        <div class="resume-card">
+            <h2>EDUCATION</h2>
+
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title">BS in Computer Engineering</span>
+                    <span class="entry-date">2023 – Present</span>
+                </div>
+                <div class="entry-org">
+                    Southern Leyte State University (Sogod Campus)
+                </div>
+                <p>
+                    Section: BSCpE 4-A. Focus on Embedded Systems,
+                    Microcontrollers, Networking, and Software Engineering.
+                </p>
+            </div>
+
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title">Humanities and Social Sciences</span>
+                    <span class="entry-date">2020 – 2022</span>
+                </div>
+                <div class="entry-org">
+                    Seguinon Stand Alone National High School
+                </div>
+                <p>
+                    Albuera, Leyte. Section: Blue.
+                </p>
+            </div>
+        </div>
+
+        <div class="resume-card">
+            <h2>CREDENTIALS & HONORS</h2>
+
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title">Cisco Networking Academy Certificates</span>
+                    <span class="entry-date">2026</span>
+                </div>
+                <div class="entry-org">Cisco Networking Academy</div>
+                <p>
+                    Completed courses in C++ Essentials 1, Digital Safety
+                    and Security Awareness, Hardware and Upgrade Support,
+                    Introduction to Cybersecurity, Introduction to IoT and
+                    Digital Transformation, and Introduction to Modern AI.
+                </p>
+            </div>
+
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title">CompTIA Cybersecurity Analyst (CySA+) CS0-003</span>
+                    <span class="entry-date">Nov 2026</span>
+                </div>
+                <div class="entry-org">Pearson / Coursera</div>
+                <p>
+                    Completed the five-course specialization covering
+                    Security Operations, Vulnerability Management,
+                    Incident Response, Reporting, and Certification Preparation.
+                </p>
+            </div>
+        </div>
+
+        <div class="resume-card full-width">
+            <h2>ENGINEERING & DEVELOPMENT EXPERIENCE</h2>
+
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title">NEXUS / HEZTL — Automated Reverse-Vending System</span>
+                    <span class="entry-date">2026</span>
+                </div>
+                <div class="entry-org">Lead Hardware & Full-Stack Developer</div>
+                <ul>
+                    <li>Developed a smart plastic bottle collection machine using ESP32-S3 and ESP32-CAM with RFID student authentication.</li>
+                    <li>Integrated Time-of-Flight sensors, load cells, IR, and PIR sensors for bottle validation.</li>
+                    <li>Developed a web-based student organization obligation portal using Firebase and Bootstrap.</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title">KRATOS — Autonomous Combat Sumo Robot</span>
+                    <span class="entry-date">2026</span>
+                </div>
+                <div class="entry-org">Robotics Builder & Embedded Programmer</div>
+                <ul>
+                    <li>Constructed an autonomous sumo robot powered by Arduino and motor drivers.</li>
+                    <li>Programmed infrared edge avoidance and ultrasonic target acquisition.</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title">Solaris Omni-Booth & Hybrid IoT Systems</span>
+                    <span class="entry-date">2026</span>
+                </div>
+                <div class="entry-org">System Architect</div>
+                <ul>
+                    <li>Designed a solar-powered emergency communication kiosk concept.</li>
+                    <li>Co-developed technical designs for hybrid IoT automation and a paper-to-briquettes machine.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="resume-card full-width">
+            <h2>CORE TECHNICAL STACK</h2>
+            <div class="tag-list">
+                <span class="tag">ESP32-S3 / ESP32-CAM</span>
+                <span class="tag">Arduino</span>
+                <span class="tag">C / C++</span>
+                <span class="tag">Python</span>
+                <span class="tag">Assembly Language</span>
+                <span class="tag">JavaScript / Node.js</span>
+                <span class="tag">HTML5 / CSS3</span>
+                <span class="tag">Bootstrap 5</span>
+                <span class="tag">PHP & MySQL</span>
+                <span class="tag">Firebase Firestore</span>
+                <span class="tag">Cisco Packet Tracer</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================================= -->
+<!-- SKILLS -->
+<!-- ================================= -->
+
+<section id="skills" class="section">
+
+    <div class="resume-header">
+        <h1>MULTI-DISCIPLINARY SKILLS & CRAFT</h1>
+        <p class="subtitle">
+            Engineering, Fabrication, Audio Systems, Creative Design & Culinary Arts
+        </p>
+    </div>
+
+    <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterSkills('all', this)">ALL SKILLS (11)</button>
+        <button class="filter-btn" onclick="filterSkills('tech', this)">CODING & AUDIO</button>
+        <button class="filter-btn" onclick="filterSkills('trade', this)">FABRICATION & WIRING</button>
+        <button class="filter-btn" onclick="filterSkills('creative', this)">PLANNING, ART & COOKING</button>
+    </div>
+
+    <div class="skills-grid">
+
+        <div class="skill-card" data-category="tech">
+            <div class="skill-main">
+                <div class="pic-block"><img src="Screenshot 2026-12-07 183720.png" alt=""></div>
+                <div class="skill-info">
+                    <div class="card-top">
+                        <h2>Coding</h2>
+                        <span class="skill-tag">Software & Web</span>
+                    </div>
+                    <p>Developing full-stack web applications, backend logic, and software tools using C/C++, Python, PHP, and JavaScript.</p>
+                </div>
+            </div>
+            <div class="mastery-wrap">
+                <div class="mastery-label"><span>Proficiency</span><span>74%</span></div>
+                <div class="mastery-bar"><div class="mastery-fill" style="width:74%"></div></div>
+            </div>
+        </div>
+
+
+
+         <div class="skill-card" data-category="tech">
+            <div class="skill-main">
+                <div class="pic-block"><img src="embedded.jpg" alt=""></div>
+                <div class="skill-info">
+                    <div class="card-top">
+                        <h2>Embedded Systems</h2>
+                        <span class="skill-tag">Hardware & Firmware</span>
+                    </div>
+                    <p>Microcontroller programming, sensor integration, motor drivers, and hardware-software interfacing.</p>
+                </div>
+            </div>
+            <div class="mastery-wrap">
+                <div class="mastery-label"><span>Proficiency</span><span>92%</span></div>
+                <div class="mastery-bar"><div class="mastery-fill" style="width:92%"></div></div>
+            </div>
+        </div>
+          <div class="skill-card" data-category="creative">
+            <div class="skill-main">
+                <div class="pic-block"><img src="planning.jpg" alt=""></div>
+               <div class="skill-info">
+                <div class="card-top">
+                    <h2>Planning/PCB Designer</h2>
+                    <span class="skill-tag">Strategy &amp; PCB</span>
+                </div>
+                <p>Project blueprinting, resource estimation, system architecture, and schematic capture with clean PCB layout.</p>
+            </div>
+            </div>
+            <div class="mastery-wrap">
+                <div class="mastery-label"><span>Proficiency</span><span>95%</span></div>
+                <div class="mastery-bar"><div class="mastery-fill" style="width:95%"></div></div>
+            </div>
+        </div>
+
+           <div class="skill-card" data-category="trade">
+            <div class="skill-main">
+                <div class="pic-block"><img src="ACEdit.jpg" alt=""></div>
+                <div class="skill-info">
+                    <div class="card-top">
+                        <h2>Autocad</h2>
+                        <span class="skill-tag">Planning & Drafting</span>
+                    </div>
+                    <p>AC/DC circuit layout, relay integration, load calculation, soldering, and structured wiring.</p>
+                </div>
+            </div>
+            <div class="mastery-wrap">
+                <div class="mastery-label"><span>Proficiency</span><span>91%</span></div>
+                <div class="mastery-bar"><div class="mastery-fill" style="width:91%"></div></div>
+            </div>
+        </div>
+        <div class="skill-card" data-category="trade">
+            <div class="skill-main">
+                <div class="pic-block"><img src="CISCO.jpg" alt=""></div>
+               <div class="skill-info">
+                    <div class="card-top">
+                        <h2>Networking</h2>
+                        <span class="skill-tag">Digital Connectivity</span>
+                    </div>
+                    <p>VLAN configuration, routing and switching setup, IP addressing and DHCP relay, and basic network troubleshooting.</p>
+                </div>
+            </div>
+            <div class="mastery-wrap">
+                <div class="mastery-label"><span>Proficiency</span><span>91%</span></div>
+                <div class="mastery-bar"><div class="mastery-fill" style="width:91%"></div></div>
+            </div>
+        </div>
+
+        
+      
+         <div class="skill-card" data-category="creative">
+            <div class="skill-main">
+                <div class="pic-block"><img src="innovation.jpg" alt=""></div>
+                <div class="skill-info">
+                    <div class="card-top">
+                        <h2>Innovation</h2>
+                        <span class="skill-tag">Creative Thinking</span>
+                    </div>
+                    <p>Brainstorming, creative troubleshooting, and transforming everyday problems into practical inventions.</p>
+                </div>
+            </div>
+            <div class="mastery-wrap">
+                <div class="mastery-label"><span>Proficiency</span><span>96%</span></div>
+                <div class="mastery-bar"><div class="mastery-fill" style="width:96%"></div></div>
+            </div>
+        </div>
+        <div class="skill-card" data-category="tech">
+            <div class="skill-main">
+                <div class="pic-block"><img src="audioman.jpg" alt=""></div>
+                <div class="skill-info">
+                    <div class="card-top">
+                        <h2>Audioman</h2>
+                        <span class="skill-tag">Sound Engineering</span>
+                    </div>
+                    <p>Live sound operation, mixer calibration, frequency equalization, gain staging, and acoustic troubleshooting.</p>
+                </div>
+            </div>
+            <div class="mastery-wrap">
+                <div class="mastery-label"><span>Proficiency</span><span>92%</span></div>
+                <div class="mastery-bar"><div class="mastery-fill" style="width:92%"></div></div>
+            </div>
+        </div>
+
+       
+        <div class="skill-card" data-category="tech trade">
+            <div class="skill-main">
+                <div class="pic-block"><img src="speaker.jpg" alt=""></div>
+                <div class="skill-info">
+                    <div class="card-top">
+                        <h2>Speaker Maker</h2>
+                        <span class="skill-tag">Acoustics & Build</span>
+                    </div>
+                    <p>Custom enclosure design, speaker box tuning, crossover wiring, amplifier matching, and driver assembly.</p>
+                </div>
+            </div>
+            <div class="mastery-wrap">
+                <div class="mastery-label"><span>Proficiency</span><span>93%</span></div>
+                <div class="mastery-bar"><div class="mastery-fill" style="width:93%"></div></div>
+            </div>
+        </div>
+
+        
+     
+
+        <div class="skill-card" data-category="trade">
+            <div class="skill-main">
+                <div class="pic-block"><img src="welding.jpg" alt=""></div>
+                <div class="skill-info">
+                    <div class="card-top">
+                        <h2>Welding</h2>
+                        <span class="skill-tag">Metal Fabrication</span>
+                    </div>
+                    <p>Structural steel framing, precision cutting, joint alignment, and durable metal fabrication.</p>
+                </div>
+            </div>
+            <div class="mastery-wrap">
+                <div class="mastery-label"><span>Proficiency</span><span>68%</span></div>
+                <div class="mastery-bar"><div class="mastery-fill" style="width:68%"></div></div>
+            </div>
+        </div>
+
+        <div class="skill-card" data-category="trade">
+            <div class="skill-main">
+                <div class="pic-block"><img src="carpentry.jpg" alt=""></div>
+                <div class="skill-info">
+                    <div class="card-top">
+                        <h2>Carpentry</h2>
+                        <span class="skill-tag">Woodworking</span>
+                    </div>
+                    <p>Precision measuring, cutting, joinery, cabinetry, and structural woodworking.</p>
+                </div>
+            </div>
+            <div class="mastery-wrap">
+                <div class="mastery-label"><span>Proficiency</span><span>90%</span></div>
+                <div class="mastery-bar"><div class="mastery-fill" style="width:90%"></div></div>
+            </div>
+        </div>
+
+        
+
+       
+
+        <div class="skill-card" data-category="creative trade">
+            <div class="skill-main">
+                <div class="pic-block"><img src="painting.jpg" alt=""></div>
+                <div class="skill-info">
+                    <div class="card-top">
+                        <h2>Painting</h2>
+                        <span class="skill-tag">Finishing & Art</span>
+                    </div>
+                    <p>Surface preparation, color layering, protective coatings, and detailed visual finishing.</p>
+                </div>
+            </div>
+            <div class="mastery-wrap">
+                <div class="mastery-label"><span>Proficiency</span><span>87%</span></div>
+                <div class="mastery-bar"><div class="mastery-fill" style="width:87%"></div></div>
+            </div>
+        </div>
+
+        <div class="skill-card" data-category="creative">
+            <div class="skill-main">
+                <div class="pic-block"><img src="cooking.jpg" alt=""></div>
+                <div class="skill-info">
+                    <div class="card-top">
+                        <h2>Cooking</h2>
+                        <span class="skill-tag">Culinary Craft</span>
+                    </div>
+                    <p>Flavor balancing, heat control, meal preparation, and resourceful kitchen creativity.</p>
+                </div>
+            </div>
+            <div class="mastery-wrap">
+                <div class="mastery-label"><span>Proficiency</span><span>89%</span></div>
+                <div class="mastery-bar"><div class="mastery-fill" style="width:89%"></div></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="extra-section-box">
+        <h2>EXTRA WORKSHOP & SKILL PHOTOS</h2>
+        <div class="extra-media-grid">
+            <div class="extra-media-card">
+                <div class="extra-photo-frame"><img src="AMP.jpg" alt=""></div>
+                <p class="extra-caption">Hardware troubleshooting and circuit repair on an integrated audio power amplifier, inspecting the power path, distortion causes, and output channels.</p>
+            </div>
+            <div class="extra-media-card">
+                <div class="extra-photo-frame"><img src="fabrication.jpg" alt=""></div>
+                <p class="extra-caption">Custom-welded multi-tier galvanized steel rack fabricated from square tubing and wire mesh for heavy-duty shoe rack.</p>
+            </div>
+            <div class="extra-media-card">
+                <div class="extra-photo-frame"><img src="assembly.png" alt=""></div>
+                <p class="extra-caption">Low-level x86 Assembly graphics and animation project ("BAT MAN"), built using direct video memory and register-level pixel rendering.</p>
+            </div>
+             <div class="extra-media-card">
+                <div class="extra-photo-frame"><img src="kitchen.jpg" alt=""></div>
+                <p class="extra-caption"> Prototype of a smart kitchen, planning and designing for actual kitchen installation.</p>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- ================================= -->
+<!-- ACHIEVEMENTS -->
+<!-- ================================= -->
+
+<section id="achievements" class="section">
+
+    <div class="resume-header">
+        <h1>ACHIEVEMENTS & CERTIFICATES</h1>
+        <p class="subtitle">Verified Credentials, Completed Courses & Certificates</p>
+    </div>
+
+    <div class="certs-grid">
+
+        <div class="cert-card">
+            <div class="cert-header">
+                <h3 class="cert-title">C++ Essentials 1</h3>
+                <span class="cert-date">18 Nov 2026</span>
+            </div>
+            <div class="cert-issuer">Cisco Networking Academy / OpenEDG</div>
+            <p class="cert-comment">Covers C++ syntax, data types, control flow, and structured programming fundamentals.</p>
+            <div class="cert-meta">Cert ID: ac2aaf06-7940-4e6c-8837-be5076dc5108</div>
+            <div class="cert-actions">
+
+                <button class="view-cert-btn" type="button" data-image="certificates/cpp-essentials-1.jpg" data-title="C++ Essentials 1">View Certificate</button>
+          
+                <a class="pdf-link" href="C--_Essentials_1_certificate_cabantocaristotle28-gmail-com_ac2aaf06-7940-4e6c-8837-be5076dc5108.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+            </div>
+        </div>
+
+        <div class="cert-card">
+            <div class="cert-header">
+                <h3 class="cert-title">Digital Safety and Security Awareness</h3>
+                <span class="cert-date">26 Nov 2026</span>
+            </div>
+            <div class="cert-issuer">Cisco Networking Academy</div>
+            <p class="cert-comment">Covers digital hygiene, online threat awareness, and practical account and device protection.</p>
+            <div class="cert-meta">Cert ID: 86f24af2-d996-48f7-8225-1757c569e7f4</div>
+            <div class="cert-actions">
+                <a class="pdf-link" href="Digital_Safety_and_Security_Awareness_certificate_cabantocaristotle28-gmail-com_86f24af2-d996-48f7-8225-1757c569e7f4.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+            </div>
+        </div>
+
+        <div class="cert-card">
+            <div class="cert-header">
+                <h3 class="cert-title">Hardware and Upgrade Support</h3>
+                <span class="cert-date">26 Nov 2026</span>
+            </div>
+            <div class="cert-issuer">Cisco Networking Academy</div>
+            <p class="cert-comment">Covers PC diagnostics, hardware components, upgrades, and maintenance.</p>
+            <div class="cert-meta">Cert ID: 2f649266-6ff5-4ae3-a69a-708f42bdca90</div>
+            <div class="cert-actions">
+                <a class="pdf-link" href="Hardware_and_Upgrade_Support_certificate_cabantocaristotle28-gmail-com_2f649266-6ff5-4ae3-a69a-708f42bdca90.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+            </div>
+        </div>
+
+        <div class="cert-card">
+            <div class="cert-header">
+                <h3 class="cert-title">Introduction to Cybersecurity</h3>
+                <span class="cert-date">18 May 2026</span>
+            </div>
+            <div class="cert-issuer">Cisco Networking Academy</div>
+            <p class="cert-comment">Introduces cybersecurity threats, vulnerabilities, and network security fundamentals.</p>
+            <div class="cert-meta">Cert ID: ac2c72e6-d608-4149-9039-a0c418a15835</div>
+            <div class="cert-actions">
+                <a class="pdf-link" href="Introduction_to_Cybersecurity_certificate_cabantocaristotle28-gmail-com_ac2c72e6-d608-4149-9039-a0c418a15835.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+            </div>
+        </div>
+
+        <div class="cert-card">
+            <div class="cert-header">
+                <h3 class="cert-title">Introduction to IoT and Digital Transformation</h3>
+                <span class="cert-date">26 Nov 2026</span>
+            </div>
+            <div class="cert-issuer">Cisco Networking Academy</div>
+            <p class="cert-comment">Explores connected devices, sensor-driven systems, and digital transformation.</p>
+            <div class="cert-meta">Cert ID: 226fc7d4-d689-4632-a740-0669133013f8</div>
+            <div class="cert-actions">
+                <a class="pdf-link" href="Introduction_to_IoT_certificate_cabantocaristotle28-gmail-com_226fc7d4-d689-4632-a740-0669133013f8.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+            </div>
+        </div>
+
+        <div class="cert-card">
+            <div class="cert-header">
+                <h3 class="cert-title">Introduction to Modern AI</h3>
+                <span class="cert-date">26 Nov 2026</span>
+            </div>
+            <div class="cert-issuer">Cisco Networking Academy</div>
+            <p class="cert-comment">Introduces modern artificial intelligence concepts, capabilities, and applications.</p>
+            <div class="cert-meta">Cert ID: 26c77581-1298-4b55-944b-414af48dd56c</div>
+            <div class="cert-actions">
+                <a class="pdf-link" href="Introduction_to_Modern_AI_certificate_cabantocaristotle28-gmail-com_26c77581-1298-4b55-944b-414af48dd56c.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+            </div>
+        </div>
+
+        <div class="cert-card">
+            <div class="cert-header">
+                <h3 class="cert-title">CompTIA Cybersecurity Analyst (CySA+) Specialization</h3>
+                <span class="cert-date">27 Nov 2026</span>
+            </div>
+            <div class="cert-issuer">Pearson / Coursera</div>
+            <p class="cert-comment">Five-course specialization covering security operations, vulnerability management, incident response, and reporting.</p>
+            <div class="cert-meta">Specialization Credential</div>
+            <div class="cert-actions">
+                <a class="pdf-link" href="Coursera 5.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+                <a class="verify-link" href="https://coursera.org/verify/specialization/PHT717162F05" target="_blank" rel="noopener noreferrer">Verify</a>
+            </div>
+        </div>
+
+        <div class="cert-card">
+            <div class="cert-header">
+                <h3 class="cert-title">CySA+: Vulnerability Management</h3>
+                <span class="cert-date">27 Nov 2026</span>
+            </div>
+            <div class="cert-issuer">Pearson / Coursera</div>
+            <p class="cert-comment">Identifying, assessing, and prioritizing system vulnerabilities.</p>
+            <div class="cert-meta">Credential ID: JPFZ6EZEROBO</div>
+            <div class="cert-actions">
+                <a class="pdf-link" href="Coursera1 cabantoc.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+                <a class="verify-link" href="https://coursera.org/verify/JPFZ6EZEROBO" target="_blank" rel="noopener noreferrer">Verify</a>
+            </div>
+        </div>
+
+        <div class="cert-card">
+            <div class="cert-header">
+                <h3 class="cert-title">CySA+: Security Operations</h3>
+                <span class="cert-date">27 Nov 2026</span>
+            </div>
+            <div class="cert-issuer">Pearson / Coursera</div>
+            <p class="cert-comment">Covers continuous monitoring, log analysis, alert investigation, and defensive operations.</p>
+            <div class="cert-meta">Credential ID: 7OZSM2OJLIGW</div>
+            <div class="cert-actions">
+                <a class="pdf-link" href="Coursera2 cabantoc.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+                <a class="verify-link" href="https://coursera.org/verify/7OZSM2OJLIGW" target="_blank" rel="noopener noreferrer">Verify</a>
+            </div>
+        </div>
+
+        <div class="cert-card">
+            <div class="cert-header">
+                <h3 class="cert-title">CySA+: Incident Response and Management</h3>
+                <span class="cert-date">27 Nov 2026</span>
+            </div>
+            <div class="cert-issuer">Pearson / Coursera</div>
+            <p class="cert-comment">Covers incident investigation, containment, eradication, and recovery.</p>
+            <div class="cert-meta">Credential ID: 2ANB51RXSK1B</div>
+            <div class="cert-actions">
+                <a class="pdf-link" href="Coursera3 cabantoc.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+                <a class="verify-link" href="https://coursera.org/verify/2ANB51RXSK1B" target="_blank" rel="noopener noreferrer">Verify</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="extra-section-box">
+        <h2>EXTRA ACHIEVEMENT PHOTOS & NOTES</h2>
+        <div class="extra-media-grid">
+            <div class="extra-media-card">
+                <div class="extra-photo-frame">📷 ADD PHOTO 1</div>
+                <p class="extra-caption">Project demonstration, competition, or laboratory milestone.</p>
+            </div>
+            <div class="extra-media-card">
+                <div class="extra-photo-frame">📷 ADD PHOTO 2</div>
+                <p class="extra-caption">Team project, defense, or presentation day.</p>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- ================================= -->
+<!-- EXPERIENCE -->
+<!-- ================================= -->
+
+<section id="experience" class="section">
+
+    <div class="resume-header">
+        <h1>EXPERIENCE</h1>
+        <p class="subtitle">Hands-on Engineering, Technical Work & Practical Experience</p>
+    </div>
+
+    <div class="resume-grid">
+
+        <div class="resume-card full-width">
+            <h2>TECHNICAL EXPERIENCE</h2>
+
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title">Hardware & Embedded Systems Development</span>
+                    <span class="entry-date">2024 – Present</span>
+                </div>
+                <div class="entry-org">Academic & Personal Engineering Projects</div>
+                <ul>
+                    <li>Designed and assembled microcontroller-based systems using Arduino and ESP32 platforms.</li>
+                    <li>Integrated sensors, actuators, displays, and communication modules.</li>
+                    <li>Developed firmware using C and C++ for automation and monitoring.</li>
+                    <li>Performed hardware testing, circuit troubleshooting, and system debugging.</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title">Full-Stack Web Development</span>
+                    <span class="entry-date">2025 – Present</span>
+                </div>
+                <div class="entry-org">Academic & Independent Development</div>
+                <ul>
+                    <li>Developed responsive interfaces using HTML, CSS, JavaScript, and Bootstrap.</li>
+                    <li>Worked with backend technologies, databases, and Firebase integration.</li>
+                    <li>Designed web dashboards and management systems.</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title">Audio Systems & Electrical Work</span>
+                    <span class="entry-date">Practical Experience</span>
+                </div>
+                <div class="entry-org">Independent Technical Activities</div>
+                <ul>
+                    <li>Performed sound system setup, mixer configuration, and audio troubleshooting.</li>
+                    <li>Worked on speaker construction, electrical wiring, and equipment assembly.</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="resume-card">
+            <h2>ENGINEERING WORK</h2>
+            <p class="entry">
+                Practical experience in electronics, prototyping,
+                system architecture, fabrication, and hardware-software integration.
+            </p>
+        </div>
+
+        <div class="resume-card">
+            <h2>SOFTWARE DEVELOPMENT</h2>
+            <p class="entry">
+                Experience developing web interfaces, database-connected
+                applications, embedded firmware, and software-based solutions.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================================= -->
+<!-- PROJECTS -->
+<!-- ================================= -->
+
+<section id="projects" class="section">
+
+    <div class="resume-header">
+        <h1>ENGINEERING PROJECTS</h1>
+        <p class="subtitle">Ideas Transformed into Functional Systems and Prototypes</p>
+    </div>
+
+    <div class="resume-grid">
+
+        <div class="resume-card project-card">
+            <div class="project-image">
+                📷 ADD NEXUS PROJECT IMAGE
+            </div>
+            <h2>NEXUS / HEZTL</h2>
+            <div class="entry-org">Automated Plastic Bottle Collection Machine | 2026</div>
+            <p class="entry">
+                An automated bottle collection machine integrating AI-based
+                bottle verification, RFID student identification, sensor
+                validation, and a recycling credit-based student organization
+                obligation system.
+            </p>
+            <div class="tag-list">
+                <span class="tag">ESP32-S3</span>
+                <span class="tag">ESP32-CAM</span>
+                <span class="tag">OpenAI API</span>
+                <span class="tag">Firebase</span>
+                <span class="tag">Bootstrap</span>
+            </div>
+        </div>
+
+        <div class="resume-card project-card">
+            <div class="project-image">
+                📷 ADD KRATOS PROJECT IMAGE
+            </div>
+            <h2>KRATOS</h2>
+            <div class="entry-org">Autonomous Combat Sumo Robot | 2026</div>
+            <p class="entry">
+                An autonomous sumo robot designed for opponent detection,
+                target acquisition, and ring-edge avoidance using
+                ultrasonic sensors, infrared sensors, and motor control.
+            </p>
+            <div class="tag-list">
+                <span class="tag">Arduino</span>
+                <span class="tag">C++</span>
+                <span class="tag">Ultrasonic</span>
+                <span class="tag">IR Sensors</span>
+            </div>
+        </div>
+
+        <div class="resume-card project-card">
+            <div class="project-image">
+                📷 ADD KITCHSENSE PROJECT IMAGE
+            </div>
+            <h2>KITCHSENSE</h2>
+            <div class="entry-org">Smart Kitchen Monitoring System | 2026</div>
+            <p class="entry">
+                A smart kitchen prototype that monitors temperature,
+                gas levels, and sink activity through sensors and
+                automated visual and audible alerts.
+            </p>
+            <div class="tag-list">
+                <span class="tag">Arduino Uno</span>
+                <span class="tag">DHT11</span>
+                <span class="tag">MQ-2</span>
+                <span class="tag">Ultrasonic</span>
+            </div>
+        </div>
+
+        <div class="resume-card project-card">
+            <div class="project-image">
+                📷 ADD SOLARIS PROJECT IMAGE
+            </div>
+            <h2>SOLARIS OMNI-BOOTH</h2>
+            <div class="entry-org">Solar-Powered Emergency Communication Kiosk | 2026</div>
+            <p class="entry">
+                A conceptual emergency communication kiosk integrating
+                solar power, communication facilities, and AI-assisted navigation.
+            </p>
+            <div class="tag-list">
+                <span class="tag">Solar Energy</span>
+                <span class="tag">IoT</span>
+                <span class="tag">System Design</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="extra-section-box">
+        <h2>PROJECT DEVELOPMENT GALLERY</h2>
+        <div class="extra-media-grid">
+            <div class="extra-media-card">
+                <div class="extra-photo-frame">📷 PROJECT PHOTO 1</div>
+                <p class="extra-caption">Prototype assembly and hardware development.</p>
+            </div>
+            <div class="extra-media-card">
+                <div class="extra-photo-frame">📷 PROJECT PHOTO 2</div>
+                <p class="extra-caption">Circuit integration and testing.</p>
+            </div>
+            <div class="extra-media-card">
+                <div class="extra-photo-frame">📷 PROJECT PHOTO 3</div>
+                <p class="extra-caption">Final demonstration and system operation.</p>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- ================================= -->
+<!-- CONTACT -->
+<!-- ================================= -->
+
+<section id="contact" class="section">
+
+    <div class="resume-header">
+        <h1>GET IN TOUCH</h1>
+        <p class="subtitle">Let's Connect, Collaborate, and Build Something Meaningful</p>
+    </div>
+
+    <div class="contact-grid">
+
+        <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <h3>Email</h3>
+            <p>
+                <a href="mailto:cabantocaristotle28@example.com">
+                    cabantocaristotle28@example.com
+                </a>
+            </p>
+        </div>
+
+        <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <h3>Location</h3>
+            <p>Albuera, Leyte, Philippines</p>
+        </div>
+
+        <div class="contact-item">
+            <div class="contact-icon">🎓</div>
+            <h3>Education</h3>
+            <p>BS Computer Engineering</p>
+            <p>Southern Leyte State University</p>
+        </div>
+
+        <div class="contact-item">
+            <div class="contact-icon">💻</div>
+            <h3>Technical Interests</h3>
+            <p>Embedded Systems, Robotics, IoT, AI, Automation, and Cybersecurity.</p>
+        </div>
+
+    </div>
+
+    <div class="resume-card full-width" style="margin-top:25px;">
+        <h2>LET'S WORK TOGETHER</h2>
+        <p style="color:#d0d7de;line-height:1.8;font-size:14px;">
+            I am open to opportunities, technical collaborations,
+            internships, and projects involving engineering,
+            electronics, software development, and intelligent systems.
+            Feel free to reach out through email.
+        </p>
+        <a class="pdf-link" href="mailto:cabantocaristotle28@example.com">
+            SEND ME AN EMAIL
+        </a>
+    </div>
+
+</section>
+
+
+<!-- ================================= -->
+<!-- ABOUT -->
+<!-- ================================= -->
+
+<section id="about" class="section">
+
+    <div class="resume-header">
+        <h1>ABOUT ME</h1>
+        <p class="subtitle">Engineer in Progress | Developer | Technology Enthusiast</p>
+    </div>
+
+    <div class="resume-grid">
+
+        <div class="resume-card full-width">
+            <h2>PERSONAL INTRODUCTION</h2>
+            <div class="entry">
+                <p>
+                    I am a fourth-year Bachelor of Science in Computer
+                    Engineering student at Southern Leyte State University.
+                    My interests center on technology, engineering,
+                    innovation, and the development of practical solutions
+                    through hardware and software integration.
+                </p>
+            </div>
+        </div>
+
+        <div class="resume-card">
+            <h2>MY APPROACH</h2>
+            <div class="entry">
+                <p>
+                    I enjoy transforming ideas into working systems.
+                    I approach challenges through experimentation,
+                    technical analysis, hands-on development, and
+                    continuous learning.
+                </p>
+            </div>
+        </div>
+
+        <div class="resume-card">
+            <h2>CAREER GOAL</h2>
+            <div class="entry">
+                <p>
+                    To become an innovative computer engineer capable
+                    of designing reliable intelligent systems,
+                    developing useful technologies, and contributing
+                    to real-world engineering solutions.
+                </p>
+            </div>
+        </div>
+
+        <div class="resume-card full-width">
+            <h2>AREAS OF INTEREST</h2>
+            <div class="tag-list">
+                <span class="tag">Artificial Intelligence</span>
+                <span class="tag">Embedded Systems</span>
+                <span class="tag">Robotics</span>
+                <span class="tag">Cybersecurity</span>
+                <span class="tag">IoT Development</span>
+                <span class="tag">Full-Stack Development</span>
+                <span class="tag">Automation</span>
+                <span class="tag">Electronics</span>
+                <span class="tag">Software Engineering</span>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+    <p>
+        © 2026 <span>Aristotle A. Cabantoc</span>.
+        All Rights Reserved.
+    </p>
+    <p>Designed with Engineering, Creativity & Innovation.</p>
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    // NAVIGATION SYSTEM
+
+    
+// NAVIGATION SYSTEM
+
+    // CERTIFICATE IMAGE POPUP
+    const certModal = document.getElementById('certModal');
+    const certModalImage = document.getElementById('certModalImage');
+    const certModalTitle = document.getElementById('certModalTitle');
+    const closeCertModalButton = document.getElementById('closeCertModal');
+
+    function openCertificate(imagePath, title) {
+        certModalImage.src = imagePath;
+        certModalImage.alt = title + ' certificate';
+        certModalTitle.textContent = title;
+        certModal.classList.add('open');
+        certModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeCertificate() {
+        certModal.classList.remove('open');
+        certModal.setAttribute('aria-hidden', 'true');
+        certModalImage.src = '';
+        document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.view-cert-btn').forEach(button => {
+        button.addEventListener('click', () => {
+            openCertificate(button.dataset.image, button.dataset.title);
+        });
+    });
+
+    closeCertModalButton.addEventListener('click', closeCertificate);
+
+    certModal.addEventListener('click', event => {
+        if (event.target === certModal) closeCertificate();
+    });
+
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && certModal.classList.contains('open')) {
+            closeCertificate();
+        }
+    });
+
+    // SKILLS FILTER SYSTEM
+
+    function filterSkills(category, btn) {
+
+        // Update active filter button
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.classList.remove('active');
+        });
+
+        btn.classList.add('active');
+
+        // Filter skill cards
+        document.querySelectorAll('.skill-card').forEach(card => {
+
+            const categories = card.getAttribute('data-category');
+
+            const matches =
+                category === 'all' ||
+                categories.split(' ').includes(category);
+
+            card.classList.toggle('hidden', !matches);
+        });
+    }
+
+    function showSection(sectionId, navItem, scrollToNav = false) {
+    // Hide all sections
+    document.querySelectorAll('.section').forEach(section => {
+        section.classList.remove('active');
+    });
+
+    // Show selected section
+    const targetSection = document.getElementById(sectionId);
+    if (targetSection) {
+        targetSection.classList.add('active');
+    }
+
+    // Remove active navigation
+    document.querySelectorAll('nav li').forEach(item => {
+        item.classList.remove('active');
+    });
+
+    // Activate selected navigation
+    if (navItem) {
+        navItem.classList.add('active');
+    } else {
+        const targetNav = document.getElementById('nav-' + sectionId);
+        if (targetNav) {
+            targetNav.classList.add('active');
+        }
+    }
+
+    // Scroll to nav area if triggered by Explore Projects, otherwise top
+    const navBar = document.querySelector('nav');
+    if (scrollToNav && navBar) {
+        navBar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+}
+
+function exploreProjects() {
+    showSection('projects', null, true);
+}
+
+
+
+
+
+
+function showSection(sectionId, navItem) {
+
+    // Remember the current scroll position
+    const currentScroll = window.scrollY;
+
+    // Hide all sections
+    document.querySelectorAll('.section').forEach(section => {
+        section.classList.remove('active');
+    });
+
+    // Show selected section
+    const targetSection = document.getElementById(sectionId);
+
+    if (!targetSection) return;
+
+    targetSection.classList.add('active');
+
+    // Update URL without jumping
+    history.replaceState(null, '', '#' + sectionId);
+
+    // Remove active navigation state
+    document.querySelectorAll('nav li').forEach(item => {
+        item.classList.remove('active');
+    });
+
+    // Activate selected navigation
+    if (navItem) {
+        navItem.classList.add('active');
+    } else {
+        const targetNav = document.getElementById('nav-' + sectionId);
+
+        if (targetNav) {
+            targetNav.classList.add('active');
+        }
+    }
+
+    // Maintain the current scroll position
+    window.scrollTo({
+        top: currentScroll,
+        behavior: 'instant'
+    });
+}
+
+
+
+    // Restore a section when the visitor opens or refreshes a section URL.
+    window.addEventListener('DOMContentLoaded', () => {
+        const requested = window.location.hash.replace('#', '');
+        if (requested && document.getElementById(requested)?.classList.contains('section')) {
+            showSection(requested);
+        }
+    });
+
+
+
+    
+</script>
+
+</body>
+</html>
